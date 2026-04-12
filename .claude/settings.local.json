@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(.specify/scripts/powershell/create-new-feature.ps1:*)",
+      "Bash(.specify/scripts/powershell/setup-plan.ps1:*)",
+      "Bash(powershell:*)",
+      "Bash(pwsh:*)",
+      "Bash(/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell:*)",
+      "Bash(/specify/scripts/powershell/check-prerequisites.ps1:*)",
+      "Bash(dir D:\\\\MyCode\\\\AICoding\\\\mcp\\\\pikpak:*)",
+      "Bash(dir D:\\\\MyCode\\\\AICoding\\\\mcp\\\\pikpak\\\\func:*)",
+      "Bash(ls:*)",
+      "Bash(find .:*)"
+    ]
+  }
+}
