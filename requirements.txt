@@ -1,0 +1,9 @@
+# MySQL MCP依赖
+fastmcp>=0.1.0
+mysql-connector-python>=8.0.0
+PyYAML>=6.0  # 可选，用于支持YAML配置文件格式
+
+# 测试依赖
+pytest>=7.0.0
+pytest-mock>=3.10.0
+docker>=6.0.0  # 用于测试环境管理

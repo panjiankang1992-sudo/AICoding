@@ -1,174 +1,169 @@
-# PikPak云盘管理工具
+# Python 工程公共组件库
 
-PikPak云盘管理工具是一个Python库，提供了对PikPak云存储的高级操作功能，包括目录浏览、文件管理、云下载和同步等。该工具通过rclone与PikPak云存储进行交互，并提供MCP（Model Context Protocol）接口供AI模型调用。
+一个提供日志、配置、线程池等基础设施组件的 Python 库。
 
 ## 功能特性
 
-1. **目录查看** - 列出云盘中的文件和文件夹
-2. **文件详情** - 获取文件/文件夹的详细信息
-3. **文件管理** - 移动和删除文件/文件夹
-4. **云下载** - 通过链接添加下载任务
-5. **同步功能** - 将云盘内容同步到本地
-6. **批量操作** - 支持并发处理多个任务
-7. **错误处理** - 带重试机制的错误处理
-8. **日志记录** - 详细的日志记录和轮转（使用项目通用日志系统）
+### 1. 全局日志组件 (`src/core/logger.py`)
 
-## 系统要求
+- 自动创建 `log/` 目录
+- 2MB 文件大小轮转
+- 保留最近 10 个日志文件
+- 自动清理超过 7 天的旧日志
 
-- Python 3.9+
-- rclone
-- 已配置的PikPak rclone远程
-
-## 配置
-
-该工具使用项目中的通用配置管理系统，配置信息存储在：
-
-- 公共配置: `config/config.json`
-- PikPak特定配置: `config/pikpak/pikpak_config.json`
-
-配置选项包括：
-- `rclone_path`: rclone可执行文件路径
-- `remote_name`: rclone远程名称（默认: mypikpak）
-- `default_cloud_dir`: 默认云盘目录（默认: /）
-- `max_concurrent_transfers`: 最大并发传输数（默认: 5）
-- `max_retries`: 重试次数（默认: 10）
-- `backup_dir`: 备份目录（默认: /backup）
-
-## 日志
-
-该工具使用项目中的通用日志系统，日志文件位于：
-- 主日志: `logs/app.log`
-- PikPak专用日志: `logs/pikpak_tools.log`
-
-日志系统支持2MB轮转，最多保留10个备份文件。
-
-## 使用示例
-
-### 基础操作
+**使用示例**:
 
 ```python
-from custom_mcp.pikpak import PikPakOperations, ConfigHandler
+from src.core.logger import logger
 
-# 初始化操作对象
-config = ConfigHandler()
-pikpak_ops = PikPakOperations(config)
-
-# 列出根目录文件
-files = pikpak_ops.list_files("/")
-print(f"根目录有 {len(files)} 个项目")
-
-# 获取文件详情
-details = pikpak_ops.get_file_details("/some/file.txt")
-print(f"文件大小: {details['size']} 字节")
-
-# 移动文件
-result = pikpak_ops.move_item("/source/file.txt", "/destination/file.txt")
-print(result["message"])
-
-# 删除文件
-result = pikpak_ops.delete_item("/path/to/delete")
-print(result["message"])
+logger.info("应用启动")
+logger.debug("调试信息: {}", value)
+logger.warning("警告: {}", message)
+logger.error("错误: {}", error)
 ```
 
-### 云下载
+### 2. 配置管理组件 (`src/core/config.py`)
+
+- 支持 `.ini` 配置文件读取
+- 支持环境变量覆盖
+- 提供默认值支持
+
+**使用示例**:
 
 ```python
-# 添加下载任务
-urls = ["https://example.com/file1.zip", "magnet:?xt=..."]
-result = pikpak_ops.cloud_download(urls, "/Downloads/")
-print(result["message"])
+from src.core.config import Config
+
+# 带默认值获取
+db_host = Config.get("database.host", "localhost")
+db_port = Config.get("database.port", 3306)
+debug_mode = Config.get("app.debug", False)
+
+# 直接获取
+app_name = Config.get("app.name")
 ```
 
-### 同步管理
+### 3. 线程池组件 (`src/utils/async_helper.py`)
+
+- 基于 `ThreadPoolExecutor` 实现
+- 默认使用 CPU 核心数 × 2 作为工作线程数
+- 支持异步执行和回调函数
+
+**使用示例**:
 
 ```python
-from custom_mcp.pikpak import FileSyncManager
+from src.utils.async_helper import AsyncHelper
 
-# 初始化同步管理器
-sync_manager = FileSyncManager(config)
+# 异步执行
+future = AsyncHelper.run_async(heavy_task, data)
+result = future.result()
 
-# 同步单个项目
-result = sync_manager.sync_to_local("/cloud/path", "D:/local/path")
-print(f"任务ID: {result['task_id']}")
+# 带回调执行
+def on_complete(result):
+    print(f"任务完成: {result}")
 
-# 批量同步
-sync_pairs = [
-    {"cloud_path": "/cloud/doc1.pdf", "local_path": "D:/local/doc1.pdf"},
-    {"cloud_path": "/cloud/doc2.pdf", "local_path": "D:/local/doc2.pdf"}
-]
-batch_result = sync_manager.sync_multiple_items(sync_pairs)
-print(f"批量同步完成: {batch_result['successful_tasks']}/{batch_result['total_tasks']}")
+AsyncHelper.run_with_callback(heavy_task, on_complete, data)
+
+# 关闭线程池
+AsyncHelper.shutdown(wait=True)
 ```
 
-### MCP工具使用
+## 项目结构
 
-所有功能都可通过MCP工具接口调用：
+```
+src/
+├── __init__.py         # 统一导出接口
+├── api/                # API层
+│   ├── v1/
+│   │   ├── user.py
+│   │   └── order.py
+│   └── deps.py
+├── core/               # 核心配置
+│   ├── config.py       # 配置管理
+│   ├── logger.py       # 日志组件
+│   └── security.py
+├── domain/             # 领域层
+│   ├── entities.py
+│   └── events.py
+├── services/           # Service层
+│   ├── user_service.py
+│   └── order_service.py
+├── repositories/       # Repository层
+│   ├── base.py
+│   └── user_repo.py
+├── utils/             # 工具类
+│   └── async_helper.py # 线程池
+└── tasks/             # 异步任务
+    └── email_tasks.py
+
+config/
+├── config.ini          # 配置文件
+└── .env.example       # 环境变量示例
+
+tests/
+├── unit/
+└── integration/
+```
+
+## 快速开始
+
+### 安装
+
+```bash
+# 克隆项目
+git clone https://github.com/example/my-app.git
+cd my-app
+
+# 安装依赖（开发模式）
+pip install -e ".[dev]"
+```
+
+### 配置
+
+1. 复制配置文件模板:
+
+```bash
+cp .env.example .env
+```
+
+2. 编辑 `.env` 或 `config/config.ini` 填入实际配置值
+
+### 运行
 
 ```python
-from custom_mcp.pikpak.tools import (
-    pikpak_list_files,
-    pikpak_get_file_details,
-    pikpak_move_item,
-    pikpak_delete_item,
-    pikpak_cloud_download,
-    pikpak_sync_to_local
-)
+from src.core.logger import logger
+from src.core.config import Config
+from src.utils.async_helper import AsyncHelper
 
-# 列出文件
-params = {"path": "/Documents/"}
-result = pikpak_list_files(params)
-print(result)
+# 记录日志
+logger.info("应用启动")
 
-# 移动文件
-params = {
-    "source_path": "/old/location/file.txt",
-    "destination_path": "/new/location/file.txt"
-}
-result = pikpak_move_item(params)
-print(result)
-```
+# 读取配置
+debug = Config.get("app.debug", False)
 
-## 错误处理
-
-系统提供详细的错误处理机制：
-
-- **临时性错误**（网络超时、服务器暂时不可用）会自动重试
-- **永久性错误**（无效路径、权限不足）不会重试
-- 默认重试次数为10次，采用指数退避策略
-
-## 架构设计
-
-```
-mcp/
-└── pikpak/
-    ├── __init__.py
-    ├── pikpak_operations.py         # 核心PikPak操作实现
-    ├── rclone_adapter.py            # rclone集成层
-    ├── file_sync_manager.py         # 异步文件同步管理器
-    ├── exceptions.py                # 异常定义
-    ├── utils/
-    │   ├── logger.py               # 日志模块（使用项目通用日志）
-    │   └── config_handler.py       # 配置管理（使用项目通用配置）
-    └── tools/
-        ├── list_files_tool.py      # 列表文件MCP工具
-        ├── file_details_tool.py    # 文件详情MCP工具
-        ├── move_file_tool.py       # 移动文件MCP工具
-        ├── delete_file_tool.py     # 删除文件MCP工具
-        ├── cloud_download_tool.py  # 云下载MCP工具
-        └── sync_local_tool.py      # 本地同步MCP工具
+# 异步执行任务
+AsyncHelper.run_async(lambda: print("Hello"))
 ```
 
 ## 开发
 
-### 添加新功能
+### 运行测试
 
-1. 在 `pikpak_operations.py` 中实现核心功能
-2. 创建相应的MCP工具在 `tools/` 目录下
-3. 更新配置和文档
+```bash
+pytest tests/
+```
 
-### 测试
+### 代码格式化
 
-所有功能都应有对应的测试用例，确保与MCP接口的兼容性。
+```bash
+black src/
+isort src/
+```
+
+### 类型检查
+
+```bash
+mypy src/
+```
 
 ## 许可证
 
