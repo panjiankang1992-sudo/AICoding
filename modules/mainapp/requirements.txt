@@ -1,0 +1,33 @@
+# ============================================================
+# MainApp Module 依赖
+# ============================================================
+fastmcp>=3.2.0              # MCP 服务框架
+uvicorn>=0.30.0             # ASGI 服务器
+fastapi>=0.100.0            # REST HTTP API 框架
+pydantic>=2.0.0             # 数据模型验证
+
+# 数据库驱动
+mysql-connector-python>=8.0.0
+pymysql>=1.1.0
+
+# 配置 & 安全
+PyYAML>=6.0
+cryptography>=41.0.0
+
+# 定时任务
+APScheduler>=3.10.0,<4.0.0
+
+# 遗留 API
+flask>=2.2.0
+
+# LLM 调用
+openai>=1.0.0
+tenacity>=8.0.0
+
+# HTTP 客户端 (调用 rclone 模块)
+httpx>=0.24.0
+
+# 测试依赖
+pytest>=7.0.0
+pytest-mock>=3.10.0
+docker>=6.0.0

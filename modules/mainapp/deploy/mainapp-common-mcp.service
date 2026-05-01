@@ -1,0 +1,20 @@
+[Unit]
+Description=MainApp Common MCP 服务 (加解密 + 文件扫描 + 文件标签)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mainapp
+ExecStart=/opt/mainapp/mainapp common-mcp --host 0.0.0.0 --port 29313
+Restart=always
+RestartSec=5
+
+Environment=PROJECT_ROOT=/opt/mainapp
+Environment=PYTHONUNBUFFERED=1
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mainapp-common-mcp
+
+[Install]
+WantedBy=multi-user.target

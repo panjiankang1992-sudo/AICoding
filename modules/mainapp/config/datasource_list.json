@@ -1,0 +1,46 @@
+[
+  {
+    "name": "aicoding",
+    "environment": "dev",
+    "type": "mysql",
+    "host": "192.168.3.10",
+    "port": 3306,
+    "user": "root",
+    "password": "gAAAAABp4tXQgLosv_D30ClhjOkaEf8c37V8w8kyr2cTDUywDQXHPu81DLhIHmvS-scFAjhaf5SUsG6oZJOpFRZ1LL7RKCTeFA==",
+    "database": "aicoding",
+    "description": "开发环境-默认数据库"
+  },
+  {
+    "name": "sales_order",
+    "environment": "dev",
+    "type": "mysql",
+    "host": "192.168.3.10",
+    "port": 3306,
+    "user": "root",
+    "password": "gAAAAABp4tXQh506L7DGpRdj8LaZCKdIrz1iRnSl6HGLuDncFw4iRJr86POodAFN2HotyUf7foiKTeeJhqgcYW6H_q9vYL3YDg==",
+    "database": "sales_order",
+    "description": "开发环境-销售订单数据库"
+  },
+  {
+    "name": "my_tools",
+    "environment": "dev",
+    "type": "mysql",
+    "host": "192.168.3.10",
+    "port": 3306,
+    "user": "root",
+    "password": "gAAAAABp43kaWHl2StPirQe4XoPEnKonrT7rqOMcCFlxsOzTfOSqUOQNdqKSqSbISQXOy7JPbWUfOuL8nqUnzM-EfXkwRAcmtA==",
+    "database": "my_tools",
+    "description": "开发环境-工具数据库"
+  },
+  {
+    "name": "my_website",
+    "environment": "dev",
+    "type": "mysql",
+    "host": "192.168.3.10",
+    "port": 3306,
+    "user": "root",
+    "password": "gAAAAABp43kawLDcboyfy2Ijn3-2gj0wN9LtygXwZCeK3Aw5XBsyrzm5-3QWS1V6E3XKuh9E-FcvUJk3wpE6hEVXQmz2NOxk5g==",
+    "database": "my_website",
+    "description": "开发环境-网站数据库"
+  }
+]

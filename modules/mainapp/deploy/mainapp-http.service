@@ -1,0 +1,22 @@
+[Unit]
+Description=MainApp REST HTTP API 服务
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mainapp
+ExecStart=/opt/mainapp/mainapp http --host 0.0.0.0 --port 29310
+Restart=always
+RestartSec=5
+
+# 环境变量
+Environment=PROJECT_ROOT=/opt/mainapp
+Environment=PYTHONUNBUFFERED=1
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mainapp-http
+
+[Install]
+WantedBy=multi-user.target

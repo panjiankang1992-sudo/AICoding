@@ -1,0 +1,64 @@
+encryption:
+  salt: irydSRYkbek-AcWtcP-a1p2_Y1CIYOXdmHZEPJRWNVg=
+app:
+  name: my_app
+  version: 1.0.0
+  debug: false
+log:
+  level: INFO
+  path: log/app.log
+  max_bytes: 2097152
+  backup_count: 10
+  retention_days: 7
+mysql:
+  default:
+    host: 192.168.1.9
+    port: 3306
+    database: aicoding
+    user: root
+    password: gAAAAABp4tXQ0CGbkgISeGcdxwa1I_rW0cGmkUY1SCAxwdfG6LEkvebm594D9wfcTn9W8_f7FfYWTKuyjMehJgQ8_oYxBEXVAQ==
+    pool_size: 10
+    query_default_limit: 5000
+    max_retries: 3
+    retry_delay: 1
+rclone:
+  http_url: "http://127.0.0.1:29314"
+  timeout: 5
+file_scanner:
+  scan_dirs:
+  - X:/私人硬盘/OpenClaw
+  scan_dirs_wsl:
+  - /mnt/x/私人硬盘/OpenClaw
+  cron: "*/10 * * * *"
+  enabled: true
+  datasource: default
+  database: aicoding
+llm_tagger:
+  enabled: true
+  provider: "minimax"
+  base_url: "https://api.minimaxi.com/v1"
+  api_key: "gAAAAABp5OrOJynBOqY-ntvLuP6brRTFs3nHGswKGh_AhzZqd3vGBD-tsqrr3fiwvNKS8oJlWEX_1m7dHThvTHOzx3qOYMZm6J5-2aMn0AZzUNONkNtrn3pCXtgvRSqN93wmDJ7JregNj9RtgDqxKRZK2JB6GtUlrwrrQGQS7d_yBgpi29UpmuiOjh_Py6m-p_3QASm5aFw35qqVKrJXQAVKlf_5Q6C1aKPnXHCncEvEG57pdFNVJVk="
+  model: "MiniMax-M2"
+  timeout: 120
+  max_retries: 5
+  prompts:
+    image: |
+      你是一个专业的图片标签专家。请分析这张图片，返回JSON数组格式的标签。
+      要求：返回不超过5个标签，标签应该简洁、准确描述图片内容。
+      优先使用中文标签。返回格式：["标签1", "标签2", "标签3"]
+    video: |
+      你是一个专业的视频标签专家。根据以下视频文件的文件名和元信息，返回JSON数组格式的标签。
+      文件名：{file_name}，文件大小：{file_size}字节
+      要求：返回不超过3个标签。返回格式：["标签1", "标签2"]
+    text: |
+      你是一个专业的文本标签专家。请分析以下文本内容，返回JSON数组格式的标签。
+      文本内容：{text_content}
+      要求：返回不超过5个标签。返回格式：["标签1", "标签2", "标签3"]
+    fallback: |
+      你是一个专业的文件标签专家。根据以下文件的已知信息，返回JSON数组格式的标签。
+      文件名：{file_name}，文件大小：{file_size}字节
+      要求：返回不超过3个标签。返回格式：["标签1", "标签2"]
+  max_file_size:
+    image: 10485760
+    text: 2097152
+  max_text_length: 4000

@@ -1,9 +1,10 @@
 <!-- 
 SYNC IMPACT REPORT:
-- Version change: 1.0.0 → 1.1.0
-- Modified principles: [PRINCIPLE_1_NAME] → AI-Agent First, [PRINCIPLE_2_NAME] → MCP Integration, [PRINCIPLE_3_NAME] → Cloud Automation, [PRINCIPLE_4_NAME] → Intelligent Classification, [PRINCIPLE_5_NAME] → Declarative Configuration
-- Added sections: Security & Privacy, Development Workflow
-- Templates requiring updates: ✅ plan-template.md, ✅ spec-template.md, ✅ tasks-template.md
+- Version change: 1.1.0 → 1.1.1
+- Modified principles: None
+- Added sections: None  
+- Removed sections: None
+- Templates requiring updates: ✅ plan-template.md, ✅ spec-template.md, ✅ tasks-template.md (already aligned)
 - Follow-up TODOs: None
 -->
 # AI-PikPak Automation Constitution
@@ -59,4 +60,6 @@ All development must comply with AI-Agent First and MCP Integration principles. 
 
 System modifications that violate these core principles require explicit justification and approval. All skills and tools must be documented in appropriate SKILL.md and MCP definition files respectively.
 
-**Version**: 1.1.0 | **Ratified**: 2025-01-15 | **Last Amended**: 2026-04-08
+**Amendment Procedure**: Amendments to this constitution require documentation in the Sync Impact Report, version bump following semantic versioning rules, and propagation to all dependent templates. The ratification date marks original adoption; last amended date tracks most recent update.
+
+**Version**: 1.1.1 | **Ratified**: 2025-01-15 | **Last Amended**: 2026-04-12

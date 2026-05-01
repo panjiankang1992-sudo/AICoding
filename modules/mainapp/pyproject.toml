@@ -1,0 +1,44 @@
+[project]
+name = "mainapp"
+version = "1.0.0"
+description = "MySQL & PikPak & Common API 服务 — 提供数据库操作、云盘管理、加解密、文件扫描等 REST 和 MCP 接口"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+dependencies = [
+    "fastmcp>=3.2.0",
+    "uvicorn>=0.30.0",
+    "fastapi>=0.100.0",
+    "pydantic>=2.0.0",
+    "mysql-connector-python>=8.0.0",
+    "pymysql>=1.1.0",
+    "PyYAML>=6.0",
+    "cryptography>=41.0.0",
+    "APScheduler>=3.10.0,<4.0.0",
+    "flask>=2.2.0",
+    "openai>=1.0.0",
+    "tenacity>=8.0.0",
+    "httpx>=0.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-mock>=3.10.0",
+    "docker>=6.0.0",
+    "basedpyright>=1.0.0",
+]
+
+[project.scripts]
+mainapp = "src.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+src = ["../config/*.yaml", "../config/*.json"]

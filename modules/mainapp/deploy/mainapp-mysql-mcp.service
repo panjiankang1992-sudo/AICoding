@@ -1,0 +1,20 @@
+[Unit]
+Description=MainApp MySQL MCP 服务
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mainapp
+ExecStart=/opt/mainapp/mainapp mysql-mcp --host 0.0.0.0 --port 29311
+Restart=always
+RestartSec=5
+
+Environment=PROJECT_ROOT=/opt/mainapp
+Environment=PYTHONUNBUFFERED=1
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mainapp-mysql-mcp
+
+[Install]
+WantedBy=multi-user.target
